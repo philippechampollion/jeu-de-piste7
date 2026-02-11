@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le Quiz de Philippe - Étape 7</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+        .quiz-container {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 500px;
+            width: 90%;
+        }
+        .step { display: none; animation: fadeIn 0.5s; }
+        .step.active { display: block; }
+        
+        h2 { color: #2c3e50; margin-bottom: 20px; }
+        .options { display: grid; gap: 10px; }
+        
+        button.option-btn {
+            padding: 12px;
+            border: 2px solid #3498db;
+            background: white;
+            color: #3498db;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        button.option-btn:hover { background: #3498db; color: white; }
+        
+        .result-box {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 15px;
+            background: #e8f5e9;
+            border: 2px dashed #4caf50;
+        }
+        .big-n { font-size: 80px; color: #2e7d32; font-weight: bold; display: block; }
+        
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <div id="step-0" class="step active">
+        <h1>Petit Quizz</h1>
+        <p>Héloïse, pour obtenir l'indice, tu dois prouver que tu me connais sur le bout des doigts.<br><br><b>5 questions. Aucune erreur permise.</b></p>
+        <button class="option-btn" style="background:#3498db; color:white;" onclick="nextStep(1)">Je suis prête !</button>
+    </div>
+
+    <div id="step-1" class="step">
+        <h2>1. Quel est mon club de foot de cœur ?</h2>
+        <div class="options">
+            <button class="option-btn" onclick="nextStep(2)">Monaco</button>
+            <button class="option-btn" onclick="wrong()">Rennes</button>
+            <button class="option-btn" onclick="wrong()">Paris</button>
+            <button class="option-btn" onclick="wrong()">Marseille (les PD)</button>
+        </div>
+    </div>
+
+    <div id="step-2" class="step">
+        <h2>2. Quel frère j'aime le plus ?</h2>
+        <div class="options">
+            <button class="option-btn" onclick="wrong()">Antoine</button>
+            <button class="option-btn" onclick="wrong()">Cyprien</button>
+            <button class="option-btn" onclick="wrong()">Edouard</button>
+            <button class="option-btn" onclick="nextStep(3)">Les 3 ❤️</button>
+        </div>
+    </div>
+
+    <div id="step-3" class="step">
+        <h2>3. Mon plat préféré ?</h2>
+        <p style="font-size:0.8rem; color:grey;">(Indice : Bretagne ou rien)</p>
+        <div class="options">
+            <button class="option-btn" onclick="wrong()">Endives au jambon</button>
+            <button class="option-btn" onclick="nextStep(4)">Les Galettes 🥞</button>
+            <button class="option-btn" onclick="wrong()">Toast Avocat</button>
+            <button class="option-btn" onclick="wrong()">Sushi</button>
+            <button class="option-btn" onclick="wrong()">Bœuf Bourguignon</button>
+        </div>
+    </div>
+
+    <div id="step-4" class="step">
+        <h2>4. Mon style de musique pref ?</h2>
+        <div class="options">
+            <button class="option-btn" onclick="wrong()">Rock</button>
+            <button class="option-btn" onclick="wrong()">Pop</button>
+            <button class="option-btn" onclick="wrong()">Rap</button>
+            <button class="option-btn" onclick="nextStep(5)">La musique baroque (Bach, Vivaldi...)</button>
+        </div>
+    </div>
+
+    <div id="step-5" class="step">
+        <h2>5. Ma voiture de rêve ?</h2>
+        <div class="options">
+            <button class="option-btn" onclick="showFinal()">Aston Martin DB 5 verte</button>
+            <button class="option-btn" onclick="wrong()">Bentley Continental GT3</button>
+            <button class="option-btn" onclick="wrong()">Ferrari F40</button>
+            <button class="option-btn" onclick="wrong()">Renault Alpine A110</button>
+        </div>
+    </div>
+
+    <div id="final-result" class="result-box">
+        🎉 <b>SANS FAUTE !</b> 🎉<br>
+        Indice du jour :
+        <span class="big-n">N</span>
+    </div>
+</div>
+
+<script>
+    function nextStep(stepNumber) {
+        // Cache toutes les étapes
+        document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+        // Affiche la suivante
+        document.getElementById('step-' + stepNumber).classList.add('active');
+    }
+
+    function wrong() {
+        alert("Oups ! Mauvaise réponse... On recommence tout ! 👀");
+        location.reload(); // Recommence le quiz à zéro
+    }
+
+    function showFinal() {
+        document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+        document.getElementById('final-result').style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
